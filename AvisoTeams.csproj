@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>icono.ico</ApplicationIcon>
+    <AssemblyName>AvisoTeams</AssemblyName>
+    <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
+    <!-- WPF0001: ThemeMode (aspecto de Windows 11) todavía está marcado como experimental -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="Vosk" Version="0.3.38" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- WinForms solo se usa para el icono de la bandeja: se quitan sus "using" para que no choquen con WPF -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="icono.ico" />
+    <!-- El modelo de voz no está en el repositorio: lo baja descargar_modelo.ps1 -->
+    <None Include="modelo\**" CopyToOutputDirectory="PreserveNewest" LinkBase="modelo" />
+    <Compile Remove="app\**" />
+    <None Remove="app\**" />
+  </ItemGroup>
+</Project>

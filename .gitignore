@@ -1,0 +1,13 @@
+# Compilación
+bin/
+obj/
+app/
+portable/
+
+# Modelo de voz (58 MB): lo baja descargar_modelo.ps1
+modelo/
+
+# Datos de quien la usa: configuración, registro y diagnóstico
+configuracion.json
+*.log
+diagnostico_teams.txt
