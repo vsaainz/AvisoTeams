@@ -7,4 +7,4 @@ if (-not (Test-Path $strPrograma)) {
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 Start-Process $strPrograma -WorkingDirectory (Join-Path $PSScriptRoot 'app')
-Write-Output 'Aviso Teams en marcha (icono naranja junto al reloj).'
+Write-Output 'Aviso Teams en marcha (icono amarillo junto al reloj).'

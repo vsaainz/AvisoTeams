@@ -2,7 +2,11 @@
 
 **Un pitido cuando alguien dice tu nombre en la llamada.** App de escritorio para Windows que escucha Microsoft Teams y te avisa cuando se dice una palabra clave.
 
-![Panel de Aviso Teams](docs/img/panel.png)
+| Escuchando | Te acaban de llamar |
+|---|---|
+| ![Panel de Aviso Teams escuchando: la palabra Víctor subrayada en amarillo sobre la señal de sonido](docs/img/panel.png) | ![La cabecera entera en amarillo con la frase en la que han dicho el nombre](docs/img/aviso.png) |
+
+*Capturas con datos inventados (modo `--demo`).*
 
 ## Por qué la he hecho
 
@@ -22,6 +26,7 @@ Así que he desarrollado esta app: **vigila la llamada por mí y, cuando alguien
 - Cinco sonidos, volumen, repeticiones y un botón para probarlo.
 - Guarda a la vista los últimos avisos con la frase, para saber qué te estaban preguntando.
 - Se queda junto al reloj y se puede pausar.
+- Tema claro u oscuro, según tengas Windows.
 
 ## Privacidad
 
@@ -54,10 +59,31 @@ dotnet publish -c Release -o portable --self-contained true
 
 ## Cómo se usa
 
-1. Escribe la palabra en **Avisarme cuando digan**.
-2. En **Dónde escuchar**, elige el altavoz o los cascos por los que suena Teams. La barrita se mueve cuando llega sonido.
+1. Haz clic en la palabra en amarillo y escribe la tuya. Si quieres vigilar varias, sepáralas con comas.
+2. En **Dónde escuchar**, elige el altavoz o los cascos por los que suena Teams. La señal de arriba se mueve cuando llega sonido.
 3. En **Dónde pitar**, elige el dispositivo y el sonido, y pulsa **Probar**.
 4. Si quieres usar también la transcripción, deja abiertos en la reunión los subtítulos en directo o el panel **Transcripción**: la app lee lo que hay en pantalla.
+
+De un vistazo:
+
+| Lo que ves | Qué pasa |
+|---|---|
+| La palabra en amarillo y la señal moviéndose | Está escuchando |
+| La palabra en amarillo y una línea de puntos | Está atenta, pero no llega sonido |
+| Toda la cabecera en amarillo, con la frase | Te acaban de llamar |
+| La palabra sin rellenar y una línea cortada | Está en pausa; si sale en rojo con un triángulo, hay un fallo |
+
+| Tema claro | Más opciones |
+|---|---|
+| ![Panel en tema claro](docs/img/panel_claro.png) | ![Panel con las opciones avanzadas abiertas](docs/img/ajustes.png) |
+
+## Verla sin una llamada
+
+```powershell
+app\AvisoTeams.exe --demo
+```
+
+Abre el panel con datos inventados: no captura audio, no lee Teams y no guarda nada. Admite `--tema=claro|oscuro` y `--estado=atenta|sinsonido|error|pausa|aviso|vacio`.
 
 ## Cómo funciona por dentro
 
@@ -79,6 +105,9 @@ flowchart LR
 | `Servicios/DetectorPalabra.cs` | Compara sin tildes y por palabra entera: «victoria» no cuenta como «Víctor» |
 | `Servicios/Pitido.cs` | Genera los sonidos y los reproduce por el dispositivo elegido |
 | `MainWindow.xaml` y `.cs` | El panel y el icono junto al reloj |
+| `Controles/` | La señal de sonido y las frases con la palabra subrayada |
+| `Temas/` | Los colores en claro, oscuro y alto contraste |
+| `ModoDemo.cs` | Los datos inventados de `--demo` |
 
 ## Pruebas
 

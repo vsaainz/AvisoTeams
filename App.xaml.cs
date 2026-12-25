@@ -12,9 +12,15 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // Con --demo se enseña con datos inventados y no estorba a la app de verdad si está abierta
+        ModoDemo? demo = ModoDemo.FuncionLeer(e.Args);
+        string strSufijo = demo == null ? "" : "_Demo";
+        if (demo?.strTema == "claro") ThemeMode = ThemeMode.Light;
+        if (demo?.strTema == "oscuro") ThemeMode = ThemeMode.Dark;
+
         // Solo puede haber una abierta: si ya lo está, se enseña su ventana y esta se cierra
-        EventWaitHandle eventoMostrar = new(false, EventResetMode.AutoReset, "AvisoTeams_Mostrar");
-        mutexUnico = new Mutex(true, "AvisoTeams_Unico", out bool bPrimera);
+        EventWaitHandle eventoMostrar = new(false, EventResetMode.AutoReset, "AvisoTeams_Mostrar" + strSufijo);
+        mutexUnico = new Mutex(true, "AvisoTeams_Unico" + strSufijo, out bool bPrimera);
         if (!bPrimera)
         {
             eventoMostrar.Set();
@@ -28,7 +34,7 @@ public partial class App : Application
             error.Handled = true;   // que un fallo del panel no apague la escucha
         };
 
-        MainWindow ventana = new();
+        MainWindow ventana = new(demo);
         ventana.Show();
         new Thread(() =>
         {
